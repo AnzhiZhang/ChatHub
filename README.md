@@ -1,7 +1,7 @@
 <!-- markdownlint-disable MD024 -->
 # ChatHub
 
-[简体中文](readme-zh.md)
+**English** | [简体中文](README.zh-CN.md)
 
 [![License](https://shields.io/github/license/AnzhiZhang/ChatHub?label=License)](https://github.com/AnzhiZhang/ChatHub/blob/master/LICENSE)
 [![Modrith](https://img.shields.io/modrinth/v/H3USaks7?logo=modrinth&label=Modrinth&color=%2300AF5C)](https://modrinth.com/plugin/chathub)
@@ -356,7 +356,7 @@ Message for `/list` command when player list is empty.
 
 ## License
 
-Copyright © 2021-2025 Andy Zhang and contributors
+Copyright © 2021-2026 Andy Zhang and contributors
 
 This program is free software: you can redistribute it and/or modify it under the terms of the GNU General Public License as published by the Free Software Foundation, either version 3 of the License, or (at your option) any later version.
 
