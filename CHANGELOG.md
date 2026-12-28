@@ -1,5 +1,17 @@
 # Changelog
 
+## [1.10.0](https://github.com/AnzhiZhang/ChatHub/compare/v1.9.0...v1.10.0) (2026-12-28)
+
+
+### Features
+
+* **qq:** support OneBot access token (resolve [#41](https://github.com/AnzhiZhang/ChatHub/issues/41)) ([d5f07bb](https://github.com/AnzhiZhang/ChatHub/commit/d5f07bba6c34d3a3d65f2690e35b69470e772243))
+
+
+### Bug Fixes
+
+* respect cancelled chat events (resolve [#39](https://github.com/AnzhiZhang/ChatHub/issues/39)) ([fde9b0c](https://github.com/AnzhiZhang/ChatHub/commit/fde9b0c9026bf0b6474d44f9f4ee8dc522b564a0))
+
 ## [1.9.0](https://github.com/AnzhiZhang/ChatHub/compare/v1.8.1...v1.9.0) (2025-03-17)
 
 
