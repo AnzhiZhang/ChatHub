@@ -313,6 +313,12 @@ Websocket resource location.
 
 > Here is a demo for one bot ws reverse path configuration: `ws://127.0.0.1:9001/ws/`
 
+#### token
+
+Default: `''`
+
+Optional access token for the reverse WebSocket. Set the same token as OneBot's `auth.access_token`. When empty, token authentication is disabled.
+
 ### qq.message
 
 QQ message format sages. Placeholders are defined same as Miencraft, all server name will auto translate to plain format, you do not have to use plain placeholders.

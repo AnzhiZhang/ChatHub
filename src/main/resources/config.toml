@@ -66,6 +66,7 @@ groupId = ''
 host = '0.0.0.0'
 wsReversePort = 9001
 wsReversePath = '/ws/'
+token = ''
 
 [qq.message]
 chat = '[{server}] <{name}>: {message}'

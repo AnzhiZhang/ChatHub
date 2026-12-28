@@ -22,6 +22,7 @@ public class QQAPI {
                 config.getQQHost(),
                 config.getQQWsReversePort().intValue(),
                 config.getQQWsReversePath(),
+                config.getQQToken(),
                 qqEventQueue
         );
         wsServer.setLogger(chatHub.getLogger());

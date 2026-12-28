@@ -6,6 +6,9 @@ import com.zhanganzhi.chathub.platforms.qq.dto.QQEvent;
 import lombok.Setter;
 import org.java_websocket.WebSocket;
 import org.java_websocket.handshake.ClientHandshake;
+import org.java_websocket.handshake.ServerHandshakeBuilder;
+import org.java_websocket.exceptions.InvalidDataException;
+import org.java_websocket.framing.CloseFrame;
 import org.java_websocket.server.WebSocketServer;
 import org.slf4j.Logger;
 
@@ -17,16 +20,31 @@ import java.util.Queue;
 public class QQWsServer extends WebSocketServer {
     private final List<WebSocket> clients;
     private final String validResourcePath;
+    private final String token;
     private final Queue<QQEvent> qqEventDeque;
 
     @Setter
     private Logger logger;
 
-    public QQWsServer(String host, Integer port, String validResourcePath, Queue<QQEvent> qqEventDeque) {
+    public QQWsServer(String host, Integer port, String validResourcePath, String token, Queue<QQEvent> qqEventDeque) {
         super(new InetSocketAddress(host, port));
         this.validResourcePath = validResourcePath;
+        this.token = token;
         this.qqEventDeque = qqEventDeque;
         this.clients = new ArrayList<>();
+    }
+
+    @Override
+    public ServerHandshakeBuilder onWebsocketHandshakeReceivedAsServer(WebSocket conn, org.java_websocket.drafts.Draft draft, ClientHandshake request) throws InvalidDataException {
+        ServerHandshakeBuilder handshake = super.onWebsocketHandshakeReceivedAsServer(conn, draft, request);
+        if (token != null && !token.isEmpty()) {
+            String authorization = request.getFieldValue("Authorization");
+            if (!("Bearer " + token).equals(authorization)) {
+                logger.warn("QQ WebSocket client at [{}] provided an invalid token", conn.getRemoteSocketAddress());
+                throw new InvalidDataException(CloseFrame.POLICY_VALIDATION, "Unauthorized");
+            }
+        }
+        return handshake;
     }
 
     @Override

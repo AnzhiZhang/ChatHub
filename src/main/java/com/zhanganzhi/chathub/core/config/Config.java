@@ -141,4 +141,8 @@ public class Config {
     public String getQQWsReversePath() {
         return configToml.getString("qq.api.wsReversePath", "");
     }
+
+    public String getQQToken() {
+        return configToml.getString("qq.api.token", "");
+    }
 }

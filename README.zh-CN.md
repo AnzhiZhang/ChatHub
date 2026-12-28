@@ -313,6 +313,12 @@ websocket资源路径
 
 > 这里是一个 OneBot 的反向 WebSocket 配置示例: `ws://127.0.0.1:9001/ws/`
 
+#### token
+
+默认值：`''`
+
+反向 WebSocket 的可选访问令牌。需要在 OneBot 端设置相同的 `auth.access_token`，留空时不校验令牌。
+
 ### qq.message
 
 QQ 消息的格式化文本。占位符与上文同理，所有的服务器名称会自动转为 plain 格式，您无需使用 plain 格式的占位符。
