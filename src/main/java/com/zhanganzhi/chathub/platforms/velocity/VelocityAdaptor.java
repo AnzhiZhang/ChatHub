@@ -1,5 +1,6 @@
 package com.zhanganzhi.chathub.platforms.velocity;
 
+import com.velocitypowered.api.event.PostOrder;
 import com.velocitypowered.api.event.Subscribe;
 import com.velocitypowered.api.event.connection.DisconnectEvent;
 import com.velocitypowered.api.event.player.PlayerChatEvent;
@@ -84,8 +85,12 @@ public class VelocityAdaptor extends AbstractAdaptor<VelocityFormatter> {
         sendPublicMessage(formatter.formatSwitchServer(event.player.getUsername(), event.serverPrev, event.server));
     }
 
-    @Subscribe
+    @Subscribe(order = PostOrder.LAST)
     public void onPlayerChatEvent(PlayerChatEvent event) {
+        if (!event.getResult().isAllowed()) {
+            return;
+        }
+
         Player player = event.getPlayer();
         player.getCurrentServer().ifPresent(
                 serverConnection -> {
